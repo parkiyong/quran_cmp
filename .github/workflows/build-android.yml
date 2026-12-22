@@ -9,8 +9,7 @@ on:
 jobs:
   test:
     name: Build
-    runs-on: macOS-latest
-    if: false
+    runs-on: ubuntu-latest
     steps:
       - name: Check out code
         uses: actions/checkout@v4
