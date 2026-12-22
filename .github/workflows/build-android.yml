@@ -5,6 +5,10 @@ on:
     branches:
       - kotlin-toolchain
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   test:
@@ -15,3 +19,16 @@ jobs:
         uses: actions/checkout@v4
       - name: Android debug build
         run: ./kotlin build -m androidApp -v debug
+      - name: Prepare APK asset
+        run: |
+          APK_PATH=$(find build -name "*.apk" | head -n 1)
+          cp "$APK_PATH" quran_cmp-prerelease-${{ github.run_number }}.apk
+      - name: Publish GitHub Pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: prerelease-${{ github.run_number }}
+          name: Pre-release #${{ github.run_number }}
+          body: |
+            Automated pre-release APK built from `${{ github.sha }}`.
+          prerelease: true
+          files: quran_cmp-prerelease-${{ github.run_number }}.apk
