@@ -1,16 +1,16 @@
 [versions]
-androidx-activity = "1.13.0"
-androidx-lifecycle = "2.11.0-beta01"
-androidx-navigation = "2.9.2"
-androidx-sqlite = "2.5.1"
-coil = "3.5.0"
+androidx-activity = "1.13.1"
+androidx-lifecycle = "2.11.0"
+androidx-navigation = "2.10.0"
+androidx-sqlite = "2.7.1"
+coil = "3.7.0"
 compose-material-icons = "1.7.3"
 jlayer = "1.0.1"
 koin = "4.2.2"
 kotlinx-coroutines = "1.11.0"
-ktor = "3.5.1"
+ktor = "3.6.3"
 mp3spi = "1.9.5.4"
-okio = "3.17.0"
+okio = "3.18.2"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
